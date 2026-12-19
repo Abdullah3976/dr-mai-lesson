@@ -166,14 +166,16 @@ h1.big{font-size:clamp(2rem,6.4vw,3.5rem);line-height:1.24;margin-top:14px}
 .section-head h2{font-size:clamp(1.3rem,3vw,1.65rem)}
 .section-head span{font-size:13.5px;color:var(--muted);font-weight:700}
 
-.outline{display:flex;flex-direction:column;margin-top:16px;border-top:1px solid var(--line)}
-.orow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background var(--t) var(--ease)}
-.orow:hover{background:var(--soft)}
-.orow .n{font-size:12.5px;font-weight:800;color:var(--orange);font-family:ui-monospace,Menlo,monospace;direction:ltr;align-self:start;padding-top:4px}
-.orow .t{font-weight:800;font-size:15.5px;line-height:1.6}
-.orow .d{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.75}
-.orow .arw{color:var(--muted);transition:color var(--t) var(--ease),transform var(--t) var(--ease)}
-.orow:hover .arw{color:var(--orange);transform:translateX(-3px)}
+#outlineTitle{font-size:clamp(1.7rem,4.6vw,2.1rem);letter-spacing:-.01em;line-height:1.3}
+.outline{display:grid;gap:10px;margin-top:20px}
+.orow{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color var(--t) var(--ease),background var(--t) var(--ease),transform var(--t) var(--ease)}
+.orow:hover{border-color:var(--muted);background:var(--soft);transform:translateY(-1px)}
+.orow:active{transform:translateY(0)}
+.orow .n{font-size:clamp(1.3rem,3.4vw,1.6rem);font-weight:800;color:var(--muted);font-family:ui-monospace,Menlo,monospace;direction:ltr;line-height:1;padding-top:2px}
+.orow .t h3{margin:0;font-size:1.08rem;font-weight:800;line-height:1.45}
+.orow .d{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.8}
+.orow .arw{color:var(--muted);margin-top:4px;transition:color var(--t) var(--ease),transform var(--t) var(--ease)}
+.orow:hover .arw{color:var(--ink);transform:translateX(-3px)}
 
 .note{border:1px solid var(--line);border-inline-start:3px solid var(--orange);border-radius:14px 0 0 14px;padding:14px 16px;background:var(--soft);font-size:14.5px;color:var(--muted);margin-top:20px;line-height:1.9}
 .note b{color:var(--ink)}
