@@ -1,158 +1,654 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تكوين حبة اللقاح – Dr. Mai Elhalfawy</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تكوين حبوب اللقاح – Dr. Mai Elhalfawy</title>
+<meta name="description" content="مراحل تكوين حبوب اللقاح داخل المتك: الخلايا الجرثومية الأمية، الانقسام الميوزي، النواة الأنبوبية والنواة المولدة.">
+<meta name="theme-color" content="#17171A">
+<script>try{var t=localStorage.getItem('flower-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <style>
-body {
-    margin:0;
-    padding:0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg,#0b1a2a,#1a2a4d);
-    color:#fff;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:flex-start;
+/* ============================================================
+   لوحة واحدة لكل الصفحات — تُستخدم عبر متغيرات CSS فقط
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+
+:root{
+  /* الألوان الأصلية */
+  --charcoal:#17171A;
+  --charcoal-2:#1E1E1E;
+  --cream:#FBF8F1;
+  --orange:#E1613A;
+  --pink:#F0538C;
+  --grey:#A6A6AE;
+
+  /* مشتقات من نفس اللوحة */
+  --orange-hi:#EA7A55;
+  --pink-hi:#F4709F;
+  --orange-10:rgba(225,97,58,.10);
+  --orange-14:rgba(225,97,58,.14);
+  --orange-24:rgba(225,97,58,.24);
+  --pink-10:rgba(240,83,140,.11);
+  --pink-22:rgba(240,83,140,.24);
+
+  /* أسطح الوضع الليلي */
+  --bg:var(--charcoal);
+  --surface:var(--charcoal-2);
+  --surface-2:#242428;
+  --bar:rgba(23,23,26,.88);
+  --ink:var(--cream);
+  --muted:var(--grey);
+  --line:#323238;
+  --tissue:#1B1B1F;
+  --cavity:#212125;
+  --soft:rgba(251,248,241,.05);
+  --shadow:0 30px 70px -40px rgba(0,0,0,.95);
+
+  /* الحركة */
+  --ease:cubic-bezier(.2,.7,.3,1);
+  --t-fast:150ms;
+  --t:240ms;
+  --t-slow:520ms;
+
+  --r:22px;
+  --maxw:1080px;
+  color-scheme:dark;
 }
-h1 {
-    margin-top:20px;
-    font-size:2.4em;
-    text-shadow:2px 2px 10px #000;
-    text-align:center;
+
+html[data-theme="light"]{
+  --bg:var(--cream);
+  --surface:#FFFFFF;
+  --surface-2:#F4EEE2;
+  --bar:rgba(251,248,241,.9);
+  --ink:var(--charcoal);
+  --muted:#63636C;
+  --line:#E4DCCC;
+  --tissue:#F2EBDD;
+  --cavity:#FFFDF8;
+  --soft:rgba(23,23,26,.045);
+  --shadow:0 30px 60px -42px rgba(23,23,26,.5);
+  color-scheme:light;
 }
-#svgContainer {
-    width:90%;
-    max-width:700px;
-    margin:20px auto;
+
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Arabic","Noto Kufi Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+  font-size:17px;line-height:1.9;-webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  background-image:radial-gradient(820px 460px at 88% -8%,var(--orange-10),transparent 62%),
+                   radial-gradient(680px 380px at 4% 2%,var(--pink-10),transparent 60%);
+  background-repeat:no-repeat;
+  min-height:100vh;
 }
-svg { width:100%; height:auto; }
-#textBox {
-    max-width:700px;
-    text-align:center;
-    background: rgba(0,0,0,0.3);
-    padding:15px 20px;
-    border-radius:15px;
-    font-size:1.15em;
-    line-height:1.9;
-    min-height:200px;
-    box-shadow:0 0 20px rgba(255,255,255,0.2);
+img,svg{max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.28;font-weight:800;letter-spacing:0}
+p{margin:0}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:6px}
+
+/* ---------- shell ---------- */
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 clamp(20px,5vw,34px)}
+.topbar{position:sticky;top:0;z-index:60;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:10px;min-height:62px}
+.brand{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;color:var(--ink)}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--orange);display:block;flex:none}
+.brand span{font-family:ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:.01em;direction:ltr}
+.nav{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
+.nav a{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;transition:color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
+.nav a:hover{color:var(--ink);background:var(--surface-2)}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--surface-2)}
+.nav a.wide{display:none}
+@media(min-width:780px){.nav a.wide{display:inline-flex}}
+.iconbtn{width:38px;height:38px;flex:none;display:inline-grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),transform var(--t-fast) var(--ease)}
+.iconbtn:hover{border-color:var(--orange);color:var(--orange)}
+.iconbtn:active{transform:scale(.94)}
+#themeBtn .sun{display:none}
+html[data-theme="light"] #themeBtn .sun{display:block}
+html[data-theme="light"] #themeBtn .moon{display:none}
+@media (max-width:430px){
+  .brand span{display:none}
+  .nav a{padding:7px 9px;font-size:13px}
 }
-button {
-    width:220px;
-    padding:14px 0;
-    margin:10px;
-    font-size:1.2em;
-    font-weight:bold;
-    color:#fff;
-    background: linear-gradient(135deg,#ff6b9e,#ffcc00,#6bffb8,#66ccff);
-    background-size:400% 400%;
-    border:none;
-    border-radius:20px;
-    cursor:pointer;
-    transition: all 0.35s ease;
+
+/* ---------- type ---------- */
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:800;color:var(--orange)}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:currentColor;display:block;opacity:.7}
+h1.big{font-size:clamp(2rem,6.4vw,3.5rem);line-height:1.24;margin-top:14px}
+.h1sub{display:block;font-size:.44em;color:var(--orange);font-weight:800;margin-top:12px;line-height:1.5}
+.lead{font-size:clamp(1rem,2.4vw,1.15rem);color:var(--muted);margin-top:16px;max-width:56ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:800}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:14px;border:1px solid transparent;font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;text-decoration:none;line-height:1.4;
+  transition:transform var(--t-fast) var(--ease),background var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),opacity var(--t-fast) var(--ease)}
+.btn:active{transform:scale(.975)}
+.btn-primary{background:var(--orange);color:var(--cream)}
+.btn-primary:hover{background:var(--orange-hi)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.btn-sm{padding:9px 15px;font-size:14px;border-radius:11px}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+
+/* ---------- reveal on scroll ---------- */
+.reveal{transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease)}
+.reveal.pre{opacity:0;transform:translateY(14px)}
+.reveal.pre.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(34px,7vw,72px) 0 clamp(10px,3vw,26px)}
+.hero-grid{display:grid;gap:clamp(18px,4vw,40px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
+.hero-art{width:100%;max-width:320px;justify-self:center;display:none}
+.hero-art svg{display:block;width:100%;height:auto}
+@media(min-width:700px){.hero-art{display:block}}
+.hero-art .petals{transform-origin:150px 132px;animation:sway 14s var(--ease) infinite}
+@keyframes sway{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+
+/* ---------- cards / outline ---------- */
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));margin-top:30px}
+.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);text-decoration:none;color:inherit;
+  transition:transform var(--t) var(--ease),border-color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.card:hover{transform:translateY(-3px);border-color:var(--orange);box-shadow:var(--shadow)}
+.card:active{transform:translateY(-1px) scale(.995)}
+.card .num{font-size:12px;font-weight:800;color:var(--orange);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;direction:ltr;text-align:start}
+.card h3{font-size:1.16rem;margin-top:4px}
+.card p{font-size:14.5px;color:var(--muted);line-height:1.8}
+.card .go{margin-top:12px;font-size:13.5px;font-weight:800;color:var(--orange);display:inline-flex;align-items:center;gap:6px;transition:gap var(--t) var(--ease)}
+.card:hover .go{gap:10px}
+
+.section{padding:clamp(30px,5vw,52px) 0}
+.section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.section-head h2{font-size:clamp(1.3rem,3vw,1.65rem)}
+.section-head span{font-size:13.5px;color:var(--muted);font-weight:700}
+
+.outline{display:flex;flex-direction:column;margin-top:16px;border-top:1px solid var(--line)}
+.orow{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:16px 6px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background var(--t) var(--ease)}
+.orow:hover{background:var(--soft)}
+.orow .n{font-size:12.5px;font-weight:800;color:var(--orange);font-family:ui-monospace,Menlo,monospace;direction:ltr;align-self:start;padding-top:4px}
+.orow .t{font-weight:800;font-size:15.5px;line-height:1.6}
+.orow .d{display:block;font-size:13.5px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.75}
+.orow .arw{color:var(--muted);transition:color var(--t) var(--ease),transform var(--t) var(--ease)}
+.orow:hover .arw{color:var(--orange);transform:translateX(-3px)}
+
+.note{border:1px solid var(--line);border-inline-start:3px solid var(--orange);border-radius:14px 0 0 14px;padding:14px 16px;background:var(--soft);font-size:14.5px;color:var(--muted);margin-top:20px;line-height:1.9}
+.note b{color:var(--ink)}
+
+/* ---------- author ---------- */
+.author{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);padding:26px;border:1px solid var(--line);border-radius:26px;background:var(--surface);position:relative;overflow:hidden}
+@media(min-width:760px){.author{grid-template-columns:1fr auto;align-items:center}}
+.author h2{font-size:1.5rem;font-family:ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:.01em;direction:ltr;text-align:start}
+.author p{color:var(--muted);font-size:15px;margin-top:8px;max-width:52ch}
+.author .btn{justify-self:start}
+.author-top{display:flex;align-items:center;gap:14px}
+.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:var(--cream);background:var(--orange);font-family:ui-sans-serif,system-ui,Arial,sans-serif;letter-spacing:.02em;flex:none}
+
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);margin-top:clamp(40px,7vw,70px);padding:26px 0 34px}
+.footer-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.footer .links{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;font-weight:700}
+.footer .links a{color:var(--muted);text-decoration:none;transition:color var(--t-fast) var(--ease)}
+.footer .links a:hover{color:var(--orange)}
+.credit{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+.credit b{color:var(--ink);font-weight:700}
+
+/* ---------- stage page ---------- */
+.pagehead{padding:clamp(18px,3vw,28px) 0 4px}
+.crumbs{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted)}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--orange)}
+.crumbs .sep{opacity:.5}
+.pagehead h1{font-size:clamp(1.75rem,4.6vw,2.6rem);margin-top:10px}
+.pagehead p{color:var(--muted);margin-top:10px;max-width:60ch;font-size:15.5px}
+
+.stage{display:grid;gap:clamp(16px,2.6vw,28px);grid-template-columns:minmax(0,1fr);align-items:start;padding:22px 0 10px}
+.stage>*{min-width:0}
+@media(min-width:920px){.stage{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}}
+.figure{margin:0;border:1px solid var(--line);border-radius:26px;background:var(--surface);padding:clamp(10px,2vw,18px);box-shadow:var(--shadow);overflow:hidden}
+.figure svg{display:block;width:100%;height:auto;max-width:100%}
+@media(min-width:920px){.figure{display:flex;flex-direction:column;align-items:center}
+  .figure svg{width:auto;max-width:100%;max-height:min(60vh,560px)}}
+.figcap{font-size:12.5px;color:var(--muted);text-align:center;padding:8px 4px 2px;font-weight:700}
+
+.panel{border:1px solid var(--line);border-radius:26px;background:var(--surface);padding:clamp(18px,3vw,26px);min-height:340px;display:flex;flex-direction:column;min-width:0}
+.stepline{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;color:var(--muted)}
+.stepline .now{color:var(--orange);font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.bar{height:4px;border-radius:99px;background:var(--surface-2);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--orange);border-radius:99px;transform:scaleX(0);transform-origin:right center;transition:transform .45s var(--ease)}
+.cap{display:none}
+.cap.is-on{display:block;animation:capIn var(--t-slow) var(--ease) both}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.cap h2{font-size:clamp(1.15rem,2.6vw,1.4rem);margin-top:16px}
+.cap p{margin-top:10px;color:var(--muted);font-size:15.5px;line-height:1.95}
+.cap p+p{margin-top:8px}
+.cap p .k{color:var(--ink);font-weight:800;background:var(--orange-24);padding:0 3px;border-radius:3px}
+.terms{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.terms span{font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:8px;background:var(--orange-10);color:var(--orange);border:1px solid var(--orange-24)}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;row-gap:10px;margin-top:auto;padding-top:24px}
+.controls .spacer{flex:1}
+.dots{display:flex;gap:6px;align-items:center}
+.dot{width:9px;height:9px;padding:0;border-radius:50%;border:0;background:var(--line);cursor:pointer;transition:width var(--t) var(--ease),background var(--t) var(--ease)}
+.dot.is-on{background:var(--orange);width:22px;border-radius:99px}
+.dot:hover{background:var(--muted)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.kbd{font-family:inherit;font-size:11.5px;font-weight:800;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--muted)}
+
+/* ---------- svg diagram ---------- */
+.dg{font-family:inherit;overflow:visible}
+.dg .st{opacity:0;transform:scale(.965);transform-box:fill-box;transform-origin:center;
+  transition:opacity .42s var(--ease),transform .42s var(--ease)}
+.dg .st.on{opacity:1;transform:none}
+.dg .travel{transition:transform 1.4s var(--ease),opacity .4s var(--ease)}
+.dg .travel.on{transform:translateY(296px)}
+.dg .wall{fill:none;stroke:var(--line);stroke-width:2}
+.dg .tissue{fill:var(--tissue);stroke:var(--line);stroke-width:2}
+.dg .cavity{fill:var(--cavity);stroke:var(--line);stroke-width:1.5}
+.dg .cell{fill:var(--pink-10);stroke:var(--pink);stroke-width:2.5}
+.dg .nuc{fill:var(--pink-22);stroke:var(--pink);stroke-width:1.6}
+.dg .gen{fill:var(--orange-14);stroke:var(--orange);stroke-width:2}
+.dg .sperm{fill:var(--orange);stroke:none}
+.dg .egg{fill:var(--pink-22);stroke:var(--pink);stroke-width:2}
+.dg .polar{fill:var(--orange-24);stroke:var(--orange);stroke-width:1.6}
+.dg .antip{fill:var(--soft);stroke:var(--muted);stroke-width:1.6}
+.dg .syn{fill:var(--pink-10);stroke:var(--pink);stroke-width:1.6}
+.dg .zyg{fill:var(--orange);stroke:none}
+.dg .endo{fill:var(--orange-10);stroke:var(--orange);stroke-width:2;stroke-dasharray:6 5}
+.dg text{font-family:inherit;direction:rtl}
+.dg .lbl{font-size:17px;font-weight:700;fill:var(--muted)}
+.dg .lbl.ink{fill:var(--ink)}
+.dg .lbl.sm{font-size:15px}
+.dg .lead{stroke:var(--line);stroke-width:1.5;fill:none}
+.dg .bglabel{font-size:15px;font-weight:800;fill:var(--muted);opacity:.85}
+.dg .ploi rect{fill:var(--orange-10);stroke:var(--orange-24);stroke-width:1.2}
+.dg .ploi text{font-size:15px;font-weight:800;fill:var(--orange)}
+.dg .chrom{stroke:var(--pink);stroke-width:2.6;fill:none;stroke-linecap:round}
+.dg .xmark{stroke:var(--muted);stroke-width:2.4;stroke-linecap:round;fill:none}
+.dg .num{font-size:14px;font-weight:800;fill:var(--ink)}
+.dg .num.muted{fill:var(--muted);font-size:13px}
+#tubePath{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200);transition:stroke-dashoffset 1.5s var(--ease),opacity .4s var(--ease)}
+#tubePath.on{stroke-dashoffset:0}
+
+/* ---------- figure legend + pager ---------- */
+.figlegend{display:none;flex-wrap:wrap;gap:9px 18px;justify-content:center;padding:14px 8px 4px;border-top:1px solid var(--line);margin-top:12px}
+.figlegend.is-on{display:flex;animation:capIn var(--t-slow) var(--ease) both}
+.figlegend span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--muted)}
+.figlegend i{width:11px;height:11px;border-radius:50%;display:block;flex:none}
+.figlegend i.hollow{background:transparent;border:1.5px solid var(--pink)}
+.figlegend .n{width:19px;height:19px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font-size:11.5px;font-weight:800;color:var(--muted);flex:none;font-family:inherit}
+
+.pager{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);margin-top:clamp(26px,4vw,40px)}
+@media(min-width:720px){.pager{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pager a{display:flex;flex-direction:column;gap:3px;padding:15px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface);text-decoration:none;transition:border-color var(--t) var(--ease),transform var(--t) var(--ease)}
+.pager a:hover{border-color:var(--orange);transform:translateY(-2px)}
+.pager a:active{transform:translateY(0)}
+.pager .k{font-size:12px;font-weight:800;color:var(--muted)}
+.pager .t{font-weight:800;font-size:15.5px}
+
+/* ---------- quiz ---------- */
+.quizwrap{max-width:760px;margin:0 auto}
+.qcard{border:1px solid var(--line);border-radius:26px;background:var(--surface);padding:clamp(18px,3.4vw,30px);box-shadow:var(--shadow);margin-top:22px}
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:800;color:var(--muted)}
+.qmeta .count{font-variant-numeric:tabular-nums;color:var(--orange)}
+.qtext{font-size:clamp(1.1rem,2.8vw,1.32rem);font-weight:800;line-height:1.6;margin-top:18px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:15.5px;font-weight:700;cursor:pointer;
+  transition:border-color var(--t-fast) var(--ease),background var(--t-fast) var(--ease),transform var(--t-fast) var(--ease),opacity var(--t-fast) var(--ease)}
+.opt:hover:not([disabled]){border-color:var(--orange)}
+.opt:active:not([disabled]){transform:scale(.99)}
+.opt .mark{width:26px;height:26px;flex:none;border-radius:8px;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.opt.correct{border-color:var(--orange);background:var(--orange-10)}
+.opt.correct .mark{background:var(--orange);border-color:var(--orange);color:var(--cream)}
+.opt.wrong{border-color:var(--pink);background:var(--pink-10);opacity:.85}
+.opt.wrong .mark{background:var(--pink);border-color:var(--pink);color:var(--cream)}
+.opt[disabled]{cursor:default}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;font-size:14.5px;line-height:1.8;display:none}
+.fb.show{display:block;animation:capIn var(--t) var(--ease) both}
+.fb.ok{background:var(--orange-10);border:1px solid var(--orange-24)}
+.fb.no{background:var(--pink-10);border:1px solid var(--pink-22)}
+.fb b{color:var(--ink)}
+.qfoot{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.result{text-align:center;padding:8px 0}
+.score{font-size:clamp(2.6rem,9vw,3.6rem);font-weight:800;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums;direction:ltr}
+.score small{font-size:.42em;color:var(--muted);font-weight:700}
+.result .verdict{margin-top:8px;font-size:1.05rem;font-weight:800}
+.result .msg{color:var(--muted);margin-top:8px;font-size:15px}
+.review{margin-top:26px;display:flex;flex-direction:column;gap:12px;text-align:start}
+.review h3{font-size:1rem;margin-bottom:2px;color:var(--muted);font-weight:800}
+.ritem{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--surface-2)}
+.ritem .q{font-weight:800;font-size:15px;line-height:1.7}
+.ritem .a{margin-top:8px;font-size:14px;line-height:1.8;color:var(--muted)}
+.ritem .a b{color:var(--orange)}
+.ritem .a s{color:var(--pink);text-decoration-thickness:1px}
+.ritem .why{margin-top:8px;font-size:13.8px;color:var(--muted);border-inline-start:2px solid var(--orange);padding-inline-start:10px}
+
+table.fuse{width:100%;border-collapse:collapse;margin-top:18px;font-size:14.5px;table-layout:fixed}
+table.fuse th,table.fuse td{border:1px solid var(--line);padding:10px 12px;text-align:start;line-height:1.7}
+table.fuse th{background:var(--surface-2);font-size:13px;font-weight:800;color:var(--muted)}
+table.fuse td b{color:var(--ink)}
+
+@media(max-width:430px){
+  .dots{gap:4px}
+  .dot{width:8px;height:8px}
+  .dot.is-on{width:16px}
+  .controls .btn-sm{padding:8px 12px;font-size:13.5px}
+  table.fuse{font-size:13px}
+  table.fuse th,table.fuse td{padding:8px 9px}
 }
-button:hover {
-    transform: scale(1.05);
-    box-shadow:0 0 25px rgba(255,255,255,0.8);
+
+/* ---------- reduced motion: أوقف الحركة وأبقِ كل خطوة مقروءة ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.001ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.001ms!important;
+  }
+  .dg .st{transform:none}
+  .reveal.pre{opacity:1;transform:none}
+  .hero-art .petals{animation:none}
 }
-#author {
-    font-size:0.55em;
-    color:#ccc;
-    margin-top:10px;
-}
+
 </style>
 </head>
-<body>
+<body data-share="تكوين حبوب اللقاح — رسم متحرك خطوة بخطوة (Dr. Mai Elhalfawy)">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="index.html"><i></i><span>Dr. Mai Elhalfawy</span></a>
+    <nav class="nav" aria-label="التنقل">
+      <a href="index.html">الرئيسية</a>
+      <a class="wide" href="ovule.html">البويضات</a>
+      <a class="wide" href="fertilization.html">الإخصاب</a>
+      <a href="quiz.html">الاختبار</a>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="تبديل الوضع الليلي" aria-pressed="false">
+        <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 12H2M22 12h-2.2M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>
+      </button>
+      <button class="iconbtn" id="shareBtn" type="button" aria-label="مشاركة على واتساب">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.1a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1z"/><path d="M16.5 14.2c-.2-.1-1.3-.7-1.5-.7-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-1.9-1.2 7.2 7.2 0 0 1-1.3-1.7c-.1-.2 0-.4.1-.5l.4-.5.3-.5v-.5l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.6 1.9.5 2.3.5a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3z"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
 
-<h1>تكوين حبة اللقاح</h1>
+<main class="wrap">
+  <div class="pagehead">
+    <div class="crumbs">
+      <a href="index.html">الرئيسية</a><span class="sep">/</span><span>تكوين حبوب اللقاح</span>
+    </div>
+    <h1>تكوين حبوب اللقاح</h1>
+    <p>أول ما يجهّزه النبات للتكاثر: الأسدية تُعدّ حبوب اللقاح داخل المتك. خمس خطوات من الخلية الجرثومية الأمية إلى حبة لقاح جاهزة للانتشار.</p>
+  </div>
 
-<div id="svgContainer">
-<svg viewBox="0 0 600 800">
-    <!-- الخلية الأم (2n) -->
-    <circle id="motherCell" cx="300" cy="400" r="60" fill="#ffd966" stroke="#fff" stroke-width="3" opacity="0"/>
-    
-    <!-- 4 ميكروسبورات بعد الانقسام الميوزي -->
-    <g id="microspores" opacity="0">
-        <circle cx="250" cy="360" r="25" fill="#ffe9ef" stroke="#ff99af" stroke-width="2"/>
-        <circle cx="350" cy="360" r="25" fill="#ffe9ef" stroke="#ff99af" stroke-width="2"/>
-        <circle cx="250" cy="440" r="25" fill="#ffe9ef" stroke="#ff99af" stroke-width="2"/>
-        <circle cx="350" cy="440" r="25" fill="#ffe9ef" stroke="#ff99af" stroke-width="2"/>
-    </g>
+  <div class="stage" data-stage>
+    <figure class="figure reveal">
+      <svg class="dg" viewBox="0 0 460 620" role="img" aria-labelledby="dgTitle">
+        <title id="dgTitle">مقطع عرضي في متك ناضج بأربعة أكياس، وتفصيل مكبّر لكيس واحد يوضح تكوين حبة اللقاح</title>
 
-    <!-- بقاء ميكروسورة واحدة -->
-    <circle id="singleMicrospore" cx="300" cy="400" r="35" fill="#ffe9ef" stroke="#ff99af" stroke-width="3" opacity="0"/>
-    
-    <!-- خلية أنبوبية + خلية أموية بعد الانقسام الميتوزي -->
-    <g id="tubeGenerative" opacity="0">
-        <circle cx="300" cy="400" r="50" fill="#ffe9ef" stroke="#ff99af" stroke-width="4"/> <!-- خلية أنبوبية -->
-        <circle cx="300" cy="400" r="30" fill="#fff0b3" stroke="#ffd966" stroke-width="3"/> <!-- خلية أموية -->
-    </g>
-    
-    <!-- نواتين ذكريتين بعد انقسام الخلية الأمية -->
-    <g id="spermNuclei" opacity="0">
-        <circle cx="285" cy="400" r="8" fill="#ff6666"/>
-        <circle cx="315" cy="400" r="8" fill="#ff6666"/>
-    </g>
-    
-    <!-- جدار حبة اللقاح -->
-    <circle id="pollenWall" cx="300" cy="400" r="65" fill="none" stroke="#ffcc00" stroke-width="4" opacity="0"/>
-</svg>
-</div>
+        <!-- anther body -->
+        <g class="st" data-from="1">
+          <rect x="96" y="64" width="120" height="120" rx="26" class="tissue"/>
+          <rect x="244" y="64" width="120" height="120" rx="26" class="tissue"/>
+          <rect x="208" y="92" width="44" height="64" rx="8" class="tissue"/>
+        </g>
+        <!-- four sacs -->
+        <g class="st" data-from="1">
+          <rect x="106" y="74" width="100" height="46" rx="14" class="cavity"/>
+          <rect x="106" y="138" width="100" height="46" rx="14" class="cavity"/>
+          <rect x="254" y="74" width="100" height="46" rx="14" class="cavity"/>
+          <rect x="254" y="138" width="100" height="46" rx="14" class="cavity"/>
+        </g>
+        <text class="bglabel" x="230" y="42" text-anchor="middle" style="opacity:1">المتك (مقطع عرضي)</text>
 
-<div id="textBox">اضغط "التالي" لبدء العرض</div>
-<button onclick="nextStep()">التالي</button>
-<button onclick="goBack()">الرجوع</button>
+        <!-- step 1 label -->
+        <g class="st" data-from="1" data-until="1">
+          <text class="lbl ink" x="230" y="216" text-anchor="middle">أربعة أكياس لحبوب اللقاح</text>
+        </g>
 
-<div id="author">Created by Abdullah</div>
+        <!-- step 2: mother cells -->
+        <g class="st" data-from="2" data-until="3">
+          <g class="nuc">
+            <circle cx="128" cy="97" r="7"/><circle cx="156" cy="97" r="7"/><circle cx="184" cy="97" r="7"/>
+            <circle cx="128" cy="161" r="7"/><circle cx="156" cy="161" r="7"/><circle cx="184" cy="161" r="7"/>
+            <circle cx="276" cy="97" r="7"/><circle cx="304" cy="97" r="7"/><circle cx="332" cy="97" r="7"/>
+            <circle cx="276" cy="161" r="7"/><circle cx="304" cy="161" r="7"/><circle cx="332" cy="161" r="7"/>
+          </g>
+          <text class="lbl ink" x="230" y="216" text-anchor="middle">الخلايا الجرثومية الأمية (٢ن)</text>
+        </g>
+
+        <!-- callout panel -->
+        <g class="st" data-from="2">
+          <rect x="64" y="252" width="332" height="348" rx="26" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="7 6"/>
+        </g>
+        <g class="st" data-from="2">
+          <path class="lead" d="M250 108 L281 252" stroke-dasharray="4 5"/>
+          <path class="lead" d="M300 122 L318 252" stroke-dasharray="4 5"/>
+        </g>
+
+        <!-- step 2: mother cell in detail -->
+        <g class="st" data-from="2" data-until="2">
+          <circle cx="230" cy="392" r="52" class="cell"/>
+          <circle cx="230" cy="392" r="24" class="nuc"/>
+          <g class="chrom">
+            <path d="M216 380 l8 8 M224 380 l-8 8"/>
+            <path d="M236 380 l8 8 M244 380 l-8 8"/>
+            <path d="M216 398 l8 8 M224 398 l-8 8"/>
+            <path d="M236 398 l8 8 M244 398 l-8 8"/>
+          </g>
+          <text class="lbl ink" x="230" y="500" text-anchor="middle">خلية جرثومية أمية</text>
+          <g class="ploi"><rect x="196" y="518" width="68" height="30" rx="9"/><text x="230" y="539" text-anchor="middle">٢ن</text></g>
+        </g>
+
+        <!-- step 3: four microspores -->
+        <g class="st" data-from="3" data-until="3">
+          <circle cx="192" cy="352" r="30" class="cell"/><circle cx="192" cy="352" r="11" class="nuc"/>
+          <circle cx="268" cy="352" r="30" class="cell"/><circle cx="268" cy="352" r="11" class="nuc"/>
+          <circle cx="192" cy="428" r="30" class="cell"/><circle cx="192" cy="428" r="11" class="nuc"/>
+          <circle cx="268" cy="428" r="30" class="cell"/><circle cx="268" cy="428" r="11" class="nuc"/>
+          <text class="lbl ink" x="230" y="500" text-anchor="middle">أربع جراثيم صغيرة</text>
+          <g class="ploi"><rect x="199" y="518" width="62" height="30" rx="9"/><text x="230" y="539" text-anchor="middle">ن</text></g>
+        </g>
+
+        <!-- step 4 + 5: pollen grain in detail -->
+        <g class="st" data-from="4">
+          <circle cx="230" cy="392" r="58" class="cell"/>
+          <circle cx="230" cy="392" r="64" fill="none" stroke="var(--orange)" stroke-width="2.5" opacity=".55"/>
+        </g>
+        <g class="st" data-from="4">
+          <circle cx="206" cy="410" r="15" class="nuc"/>
+          <circle cx="258" cy="368" r="11" class="gen"/>
+        </g>
+        <!-- labels for the two nuclei -->
+        <g class="st" data-from="4">
+          <path class="lead" d="M194 404 L168 486"/>
+          <text class="lbl ink" x="150" y="508" text-anchor="middle">النواة الأنبوبية</text>
+          <path class="lead" d="M264 378 L296 486"/>
+          <text class="lbl ink" x="314" y="508" text-anchor="middle">النواة المولدة</text>
+        </g>
+        <!-- step 5: wall label + dehiscence -->
+        <g class="st" data-from="5">
+          <path class="lead" d="M230 328 L230 300"/>
+          <text class="lbl ink" x="230" y="290" text-anchor="middle">غلاف حبة اللقاح</text>
+        </g>
+        <g class="st" data-from="5">
+          <g class="cell">
+            <circle cx="130" cy="97" r="7"/><circle cx="158" cy="97" r="7"/><circle cx="186" cy="97" r="7"/>
+            <circle cx="130" cy="161" r="7"/><circle cx="158" cy="161" r="7"/><circle cx="186" cy="161" r="7"/>
+            <circle cx="276" cy="161" r="7"/><circle cx="304" cy="161" r="7"/><circle cx="332" cy="161" r="7"/>
+          </g>
+          <rect x="348" y="84" width="20" height="30" fill="var(--surface)"/>
+          <path class="xmark" d="M138 129 l10 -7 l10 7 l10 -7" style="stroke:var(--orange)"/>
+          <path class="xmark" d="M286 129 l10 -7 l10 7 l10 -7" style="stroke:var(--orange)"/>
+          <circle cx="286" cy="97" r="7" class="cell"/>
+          <circle cx="312" cy="97" r="7" class="cell"/>
+          <circle cx="384" cy="102" r="8" class="cell"/>
+          <circle cx="406" cy="122" r="8" class="cell"/>
+          <circle cx="390" cy="146" r="8" class="cell"/>
+          <circle cx="412" cy="170" r="8" class="cell"/>
+          <path class="lead" d="M364 100 C374 104 378 110 380 114" style="stroke:var(--orange)"/>
+        </g>
+      </svg>
+      <div class="figlegend">
+        <span><i style="background:var(--pink)"></i> نواة</span>
+        <span><i style="background:var(--orange)"></i> النواة المولدة</span>
+        <span><i class="hollow"></i> غلاف حبة اللقاح</span>
+      </div>
+      <figcaption class="figcap">الشكل ١ — مقطع في متك ناضج، والأسفل تفصيل مكبّر لكيس واحد</figcaption>
+    </figure>
+
+    <div class="panel reveal">
+      <div class="stepline"><span>الخطوة</span><span class="now" id="stepNow">٠ / ٥</span></div>
+      <div class="bar"><i id="barFill"></i></div>
+
+      <div class="cap">
+        <h2>1. المتك وأكياسه الأربعة</h2>
+        <p>إذا فحصت قطاعًا عرضيًا في متك ناضج لسداة كبيرة الحجم — كما في الزنبق — تشاهد احتواءه على <span class="k">أربعة أكياس لحبوب اللقاح</span>. وقبل أن تتكوّن حبوب اللقاح تكون هذه الأكياس مليئة بخلايا كبيرة الأنوية.</p>
+        <div class="terms"><span>المتك</span><span>أربعة أكياس</span><span>السداة</span></div>
+      </div>
+
+      <div class="cap">
+        <h2>2. الخلايا الجرثومية الأمية</h2>
+        <p>هذه الخلايا الكبيرة الأنوية تسمى <span class="k">الخلايا الجرثومية الأمية</span>، وتحتوي على عدد زوجي من الصبغيات <span class="k">(٢ن)</span>. كل كيس من الأكياس الأربعة مليء بها.</p>
+        <div class="terms"><span>الخلايا الجرثومية الأمية</span><span>٢ن</span></div>
+      </div>
+
+      <div class="cap">
+        <h2>3. الانقسام الميوزي</h2>
+        <p>تنقسم كل خلية من هذه الخلايا <span class="k">انقسامًا ميوزيًا</span> لتكوّن أربع خلايا، بكل منها عدد فردي من الصبغيات <span class="k">(ن)</span>، وتسمى <span class="k">الجراثيم الصغيرة</span> (Microspores).</p>
+        <div class="terms"><span>انقسام ميوزي</span><span>الجراثيم الصغيرة</span><span>ن</span></div>
+      </div>
+
+      <div class="cap">
+        <h2>4. من الجرثومة الصغيرة إلى حبة لقاح</h2>
+        <p>ثم تتحول كل جرثومة صغيرة إلى حبة لقاح: تنقسم نواتها <span class="k">انقسامًا ميتوزيًا</span> إلى نواتين، إحداهما <span class="k">النواة الأنبوبية</span> (Tube nucleus) والأخرى <span class="k">النواة المولدة</span> (Generative nucleus)، ثم <span class="k">يتغلظ غلاف حبة اللقاح</span> لحمايتها.</p>
+        <div class="terms"><span>انقسام ميتوزي</span><span>النواة الأنبوبية</span><span>النواة المولدة</span></div>
+      </div>
+
+      <div class="cap">
+        <h2>5. نضج المتك وانفتاح الأكياس</h2>
+        <p>بهذا يصبح المتك ناضجًا: يتحلل <span class="k">الجدار الفاصل</span> بين كل كيسين متجاورين، وتنفتح الأكياس، فتصبح <span class="k">حبوب اللقاح جاهزة للانتشار</span>.</p>
+        <div class="note"><b>ملاحظة تربط بالمرحلة التالية:</b> النواة المولدة داخل حبة اللقاح تنقسم لاحقًا إلى <b>نواتين ذكريتين</b> عند إنبات حبة اللقاح على الميسم — وهذا موضعها في صفحة الإخصاب.</div>
+        <div class="terms"><span>الجدار الفاصل</span><span>نضج المتك</span><span>انتشار حبوب اللقاح</span></div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-ghost btn-sm" id="prevBtn" type="button" disabled>السابق</button>
+        <div class="dots" role="tablist" aria-label="خطوات الرسم">
+          <button class="dot" data-step="1" type="button" aria-label="الخطوة ١"></button>
+          <button class="dot" data-step="2" type="button" aria-label="الخطوة ٢"></button>
+          <button class="dot" data-step="3" type="button" aria-label="الخطوة ٣"></button>
+          <button class="dot" data-step="4" type="button" aria-label="الخطوة ٤"></button>
+          <button class="dot" data-step="5" type="button" aria-label="الخطوة ٥"></button>
+        </div>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-sm" id="nextBtn" type="button">التالي</button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn" type="button" hidden>من البداية</button>
+      </div>
+      <div class="hint">استخدم <span class="kbd">←</span> للتقدم و<span class="kbd">→</span> للرجوع، أو اضغط على النقاط.</div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <a href="index.html"><span class="k">السابق</span><span class="t">الرئيسية</span></a>
+    <a href="ovule.html"><span class="k">المرحلة التالية</span><span class="t">تكوين البويضات</span></a>
+    <a href="fertilization.html"><span class="k">بعدها</span><span class="t">التلقيح والإخصاب</span></a>
+    <a href="quiz.html"><span class="k">اختبر نفسك</span><span class="t">الاختبار القصير</span></a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="links">
+      <a href="index.html">الرئيسية</a>
+      <a href="pollen.html">حبة اللقاح</a>
+      <a href="ovule.html">البويضات</a>
+      <a href="fertilization.html">الإخصاب</a>
+      <a href="quiz.html">الاختبار</a>
+    </div>
+    <div class="credit">مادة علمية: <b>Dr. Mai Elhalfawy</b> · Created by <b>Abdullah</b></div>
+  </div>
+</footer>
 
 <script>
-let step=0;
-const textBox=document.getElementById('textBox');
+(function(){
+  var KEY='flower-theme', root=document.documentElement, SITE='https://abdullah3976.github.io/Abdullah-/';
+  function pageUrl(){
+    if(location.protocol==='http:'||location.protocol==='https:'){ return location.href.split('#')[0]; }
+    return SITE;
+  }
+  var t=document.getElementById('themeBtn');
+  if(t){ t.addEventListener('click',function(){
+      var next = root.getAttribute('data-theme')==='light' ? 'dark' : 'light';
+      root.setAttribute('data-theme',next);
+      try{ localStorage.setItem(KEY,next); }catch(e){}
+      t.setAttribute('aria-pressed', next==='light' ? 'true':'false');
+  });}
+  var s=document.getElementById('shareBtn');
+  if(s){ s.addEventListener('click',function(){
+      var txt=(document.body.getAttribute('data-share')||document.title)+'\n'+pageUrl();
+      window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank','noopener');
+  });}
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rv=[].slice.call(document.querySelectorAll('.reveal'));
+  if(rv.length && !reduce && 'IntersectionObserver' in window){
+    rv.forEach(function(e){e.classList.add('pre');});
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.05});
+    rv.forEach(function(e){io.observe(e);});
+  }
+  var y=document.getElementById('year');
+  if(y){ y.textContent=new Date().getFullYear(); }
+})();
 
-function fadeIn(id){ document.getElementById(id).style.transition="1s"; document.getElementById(id).style.opacity=1; }
-function fadeOut(id){ document.getElementById(id).style.transition="0.5s"; document.getElementById(id).style.opacity=0; }
+(function(){
+  var root=document.querySelector('[data-stage]'); if(!root) return;
+  var svg=root.querySelector('svg');
+  var caps=[].slice.call(root.querySelectorAll('.cap'));
+  var dots=[].slice.call(root.querySelectorAll('.dot'));
+  var next=document.getElementById('nextBtn'), prev=document.getElementById('prevBtn'),
+      reset=document.getElementById('resetBtn'), nowEl=document.getElementById('stepNow'),
+      bar=document.getElementById('barFill'), legend=root.querySelector('.figlegend');
+  var MAX=caps.length, step=1;
+  var tp=document.getElementById('tubePath');
+  if(tp){ try{ tp.style.setProperty('--len', tp.getTotalLength().toFixed(1)); }catch(e){} }
+  function ar(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d];});}
+  function render(){
+    [].forEach.call(svg.querySelectorAll('[data-from]'),function(el){
+      var f=+el.getAttribute('data-from');
+      var u=el.hasAttribute('data-until')?+el.getAttribute('data-until'):1e9;
+      var on=(step>=f && step<=u);
+      if(on!==el.classList.contains('on')) el.classList.toggle('on',on);
+    });
+    caps.forEach(function(c,i){ c.classList.toggle('is-on', i===step-1); });
+    dots.forEach(function(d,i){
+      var on=(i+1===step); d.classList.toggle('is-on',on);
+      if(on) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current');
+    });
+    if(nowEl) nowEl.textContent=step+' / '+MAX;
+    if(bar) bar.style.transform='scaleX('+(step/MAX)+')';
+    if(prev) prev.disabled=(step<=1);
+    if(next){ next.hidden=(step>=MAX); next.textContent='التالي'; }
+    if(legend) legend.classList.toggle('is-on', step>=MAX);
+    if(reset) reset.hidden = (step<MAX);
+  }
+  function go(n){ step=Math.max(0,Math.min(MAX,n)); render(); }
+  if(next) next.addEventListener('click',function(){ go(step+1); });
+  if(prev) prev.addEventListener('click',function(){ go(step-1); });
+  if(reset) reset.addEventListener('click',function(){ go(1); });
+  dots.forEach(function(d){ d.addEventListener('click',function(){ go(+d.getAttribute('data-step')); }); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'){ go(step+1); }
+    if(e.key==='ArrowRight'){ go(step-1); }
+  });
+  var m=location.search.match(/[?&]step=(\d+)/);
+  if(m){ step=Math.max(1,Math.min(MAX,+m[1])); }
+  render();
+})();
 
-function nextStep(){
-    step++;
-    switch(step){
-        case 1:
-            fadeIn('motherCell');
-            textBox.innerHTML="1️⃣ الخلية الأم لحبوب اللقاح (2n) داخل المتك الذكري، تحتوي على 46 كروموسوم.";
-            break;
-        case 2:
-            fadeOut('motherCell');
-            fadeIn('microspores');
-            textBox.innerHTML="2️⃣ الانقسام الميوزي → تكوين أربع ميكروسبورات (n) كل منها تحتوي على 23 كروموسوم.";
-            break;
-        case 3:
-            fadeOut('microspores');
-            fadeIn('singleMicrospore');
-            textBox.innerHTML="3️⃣ تموت ثلاث ميكروسبورات ويبقى ميكروسورة واحدة فقط.";
-            break;
-        case 4:
-            fadeIn('tubeGenerative');
-            textBox.innerHTML="4️⃣ الانقسام الميتوزي للميكروسورة → خلية أنبوبية + خلية أموية.";
-            break;
-        case 5:
-            fadeIn('spermNuclei');
-            textBox.innerHTML="5️⃣ الخلية الأمية (Generative cell) تنقسم → نواتين ذكريتين داخل حبة اللقاح.";
-            break;
-        case 6:
-            fadeIn('pollenWall');
-            textBox.innerHTML="6️⃣ حبة اللقاح الناضجة جاهزة للتلقيح، محمية بطبقة صلبة (Exine).";
-            break;
-        default:
-            textBox.innerHTML="تم العرض بالكامل ✔";
-            break;
-    }
-}
-
-function goBack(){
-    window.location.href="index.html"; // ارجع للصفحة الرئيسية
-}
 </script>
-
 </body>
 </html>
