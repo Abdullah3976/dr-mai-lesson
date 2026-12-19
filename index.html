@@ -93,7 +93,7 @@ p{margin:0}
 .topbar{position:sticky;top:0;z-index:60;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:10px;min-height:62px}
 .brand{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap;color:var(--ink)}
-.brand i{width:9px;height:9px;border-radius:50%;background:var(--orange);display:block;flex:none}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--muted);display:block;flex:none}
 .brand span{font-family:ui-sans-serif,system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:.01em;direction:ltr}
 .nav{display:flex;align-items:center;gap:2px;margin-inline-start:auto}
 .nav a{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;color:var(--muted);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;transition:color var(--t-fast) var(--ease),background var(--t-fast) var(--ease)}
@@ -140,7 +140,7 @@ h1.big{font-size:clamp(2rem,6.4vw,3.5rem);line-height:1.24;margin-top:14px}
 .reveal.pre.in{opacity:1;transform:none}
 
 /* ---------- hero ---------- */
-.hero{padding:clamp(34px,7vw,72px) 0 clamp(10px,3vw,26px)}
+.hero{padding-block:clamp(34px,7vw,72px) clamp(10px,3vw,26px)}
 .hero-grid{display:grid;gap:clamp(18px,4vw,40px);grid-template-columns:minmax(0,1fr);align-items:center}
 @media(min-width:860px){.hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}}
 .hero-art{width:100%;max-width:320px;justify-self:center;display:none}
@@ -161,7 +161,7 @@ h1.big{font-size:clamp(2rem,6.4vw,3.5rem);line-height:1.24;margin-top:14px}
 .card .go{margin-top:12px;font-size:13.5px;font-weight:800;color:var(--orange);display:inline-flex;align-items:center;gap:6px;transition:gap var(--t) var(--ease)}
 .card:hover .go{gap:10px}
 
-.section{padding:clamp(30px,5vw,52px) 0}
+.section{padding-block:clamp(30px,5vw,52px)}
 .section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 .section-head h2{font-size:clamp(1.3rem,3vw,1.65rem)}
 .section-head span{font-size:13.5px;color:var(--muted);font-weight:700}
@@ -197,7 +197,7 @@ h1.big{font-size:clamp(2rem,6.4vw,3.5rem);line-height:1.24;margin-top:14px}
 .credit b{color:var(--ink);font-weight:700}
 
 /* ---------- stage page ---------- */
-.pagehead{padding:clamp(18px,3vw,28px) 0 4px}
+.pagehead{padding-block:clamp(18px,3vw,28px) 4px}
 .crumbs{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--muted)}
 .crumbs a{text-decoration:none;color:var(--muted)}
 .crumbs a:hover{color:var(--orange)}
@@ -205,7 +205,7 @@ h1.big{font-size:clamp(2rem,6.4vw,3.5rem);line-height:1.24;margin-top:14px}
 .pagehead h1{font-size:clamp(1.75rem,4.6vw,2.6rem);margin-top:10px}
 .pagehead p{color:var(--muted);margin-top:10px;max-width:60ch;font-size:15.5px}
 
-.stage{display:grid;gap:clamp(16px,2.6vw,28px);grid-template-columns:minmax(0,1fr);align-items:start;padding:22px 0 10px}
+.stage{display:grid;gap:clamp(16px,2.6vw,28px);grid-template-columns:minmax(0,1fr);align-items:start;padding-block:22px 10px}
 .stage>*{min-width:0}
 @media(min-width:920px){.stage{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}}
 .figure{margin:0;border:1px solid var(--line);border-radius:26px;background:var(--surface);padding:clamp(10px,2vw,18px);box-shadow:var(--shadow);overflow:hidden}
@@ -352,6 +352,51 @@ table.fuse td b{color:var(--ink)}
   .hero-art .petals{animation:none}
 }
 
+/* ---------- landing hero: name first, one path ---------- */
+.hero{padding-block:clamp(40px,7vw,86px) clamp(22px,3.5vw,34px)}
+.hero-inner{max-width:640px}
+.hero-name{font-size:clamp(1.95rem,5.6vw,2.9rem);font-weight:800;line-height:1.12;letter-spacing:-.01em;direction:ltr;text-align:right;margin-top:14px}
+.hero-name::after{content:"";display:block;width:44px;height:3px;border-radius:2px;background:var(--orange);margin:16px 0 0 auto}
+.hero-title{font-size:clamp(1.45rem,4vw,2.05rem);margin-top:20px;line-height:1.42}
+.hero-lead{font-size:clamp(1rem,2.2vw,1.08rem);color:var(--muted);margin-top:14px;max-width:46ch}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:30px}
+.btn-lg{padding:15px 26px;font-size:16px;border-radius:15px}
+.quiet-link{font-size:14px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease)}
+.quiet-link:hover{color:var(--orange);border-color:var(--orange)}
+.meta-line{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:13px;color:var(--muted);margin-top:22px}
+.meta-line b{color:var(--ink);font-weight:800}
+.meta-line .d{width:3px;height:3px;border-radius:50%;background:var(--line)}
+@media(max-width:430px){.hero-cta{gap:12px}.hero-cta .btn-lg{width:100%}}
+
+/* ---------- hierarchy pass: accent = action, pink = emphasis, rest neutral ---------- */
+.eyebrow{color:var(--muted)}
+.hero-name::after{background:var(--line)}
+.avatar{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+.card .num,.orow .n{color:var(--muted)}
+.card .go{color:var(--muted)}
+.card:hover .go{color:var(--ink)}
+.orow:hover .arw{color:var(--ink)}
+.cap p .k{background:var(--pink-22)}
+.terms span{background:var(--surface-2);border-color:var(--line);color:var(--muted)}
+.stepline .now{color:var(--ink)}
+.note{border-inline-start-color:var(--pink)}
+.iconbtn:hover{border-color:var(--ink);color:var(--ink)}
+.crumbs a:hover,.footer .links a:hover{color:var(--ink)}
+.pager a:hover{border-color:var(--ink)}
+.opt.correct{border-color:var(--ink);background:var(--surface-2)}
+.opt.correct .mark{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.opt.wrong{opacity:.9}
+.fb.ok{background:var(--surface-2);border:1px solid var(--ink)}
+.ritem .a b{color:var(--ink)}
+.ritem .why{border-inline-start-color:var(--line)}
+@media(max-width:919px){.hint{display:none}}
+
+.hero-name::after{content:none}
+
+@media(max-width:600px){.footer-in{flex-direction:column;align-items:flex-start;gap:12px}}
+
+.credit{flex-wrap:wrap;row-gap:2px}
+
 </style>
 </head>
 <body data-share="التكاثر في النباتات الزهرية — شرح تفاعلي (Dr. Mai Elhalfawy)">
@@ -376,60 +421,16 @@ table.fuse td b{color:var(--ink)}
 
 <main>
   <section class="wrap hero">
-    <div class="hero-grid">
-      <div>
-        <span class="eyebrow">الأحياء · الصف الثالث الثانوي · الترم الأول</span>
-        <h1 class="big">التكاثر في النباتات الزهرية
-          <span class="h1sub">بنفس ترتيب الكتاب ومصطلحاته</span>
-        </h1>
-        <p class="lead">تكوين حبوب اللقاح والبويضات، ثم التلقيح والإخصاب، ثم تكوين البذرة والثمرة. كل مرحلة برسم متحرك خطوة بخطوة، والمصطلحات كما وردت في كتاب الأحياء، لتكون المذاكرة للامتحان على نفس الكلمات.</p>
-        <div class="chips">
-          <span class="chip"><b>٣</b> مراحل برسوم متحركة</span>
-          <span class="chip"><b>٢٠</b> سؤالًا في البنك</span>
-          <span class="chip"><b>على</b> ترتيب الكتاب</span>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="pollen.html">ابدأ من تكوين حبوب اللقاح
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
-          </a>
-          <a class="btn btn-ghost" href="quiz.html">جرّب الاختبار</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 300 340">
-          <defs>
-            <radialGradient id="glow" cx="50%" cy="42%" r="50%">
-              <stop offset="0" stop-color="var(--pink)" stop-opacity=".22"/>
-              <stop offset="1" stop-color="var(--pink)" stop-opacity="0"/>
-            </radialGradient>
-          </defs>
-          <circle cx="150" cy="140" r="140" fill="url(#glow)"/>
-          <g fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round">
-            <path d="M150 205 C147 250 153 292 150 330"/>
-            <path d="M150 252 C122 249 106 232 101 214 C124 213 143 229 150 252Z" fill="var(--orange-10)"/>
-            <path d="M150 288 C177 285 193 268 198 250 C175 249 157 265 150 288Z" fill="var(--orange-10)"/>
-          </g>
-          <g class="petals">
-            <ellipse cx="150" cy="78" rx="29" ry="54" transform="rotate(0 150 132)" fill="var(--pink-10)" stroke="var(--pink)" stroke-opacity=".6" stroke-width="1.6"/>
-            <ellipse cx="150" cy="78" rx="29" ry="54" transform="rotate(60 150 132)" fill="var(--pink-10)" stroke="var(--pink)" stroke-opacity=".6" stroke-width="1.6"/>
-            <ellipse cx="150" cy="78" rx="29" ry="54" transform="rotate(120 150 132)" fill="var(--pink-10)" stroke="var(--pink)" stroke-opacity=".6" stroke-width="1.6"/>
-            <ellipse cx="150" cy="78" rx="29" ry="54" transform="rotate(180 150 132)" fill="var(--pink-10)" stroke="var(--pink)" stroke-opacity=".6" stroke-width="1.6"/>
-            <ellipse cx="150" cy="78" rx="29" ry="54" transform="rotate(240 150 132)" fill="var(--pink-10)" stroke="var(--pink)" stroke-opacity=".6" stroke-width="1.6"/>
-            <ellipse cx="150" cy="78" rx="29" ry="54" transform="rotate(300 150 132)" fill="var(--pink-10)" stroke="var(--pink)" stroke-opacity=".6" stroke-width="1.6"/>
-          </g>
-          <g stroke="var(--orange)" stroke-width="1.5">
-            <g transform="rotate(0 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-            <g transform="rotate(45 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-            <g transform="rotate(90 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-            <g transform="rotate(135 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-            <g transform="rotate(180 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-            <g transform="rotate(225 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-            <g transform="rotate(270 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-            <g transform="rotate(315 150 132)"><line x1="150" y1="132" x2="150" y2="94"/><circle cx="150" cy="94" r="3.4" fill="var(--orange)" stroke="none"/></g>
-          </g>
-          <circle cx="150" cy="132" r="21" fill="var(--orange-14)" stroke="var(--orange)" stroke-width="2"/>
-          <circle cx="150" cy="132" r="8" fill="var(--orange)"/>
-        </svg>
+    <div class="hero-inner">
+      <span class="eyebrow">الأحياء · الصف الثالث الثانوي · الترم الأول</span>
+      <h1 class="hero-name">Dr. Mai Elhalfawy</h1>
+      <h2 class="hero-title">التكاثر في النباتات الزهرية</h2>
+      <p class="hero-lead">ثلاث مراحل برسوم متحركة: من حبة اللقاح إلى البذرة والثمرة، بترتيب كتاب الأحياء ومصطلحاته.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="pollen.html">ابدأ الدرس
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
+        </a>
+        <a class="quiet-link" href="quiz.html">أو اختبر نفسك في 8 أسئلة</a>
       </div>
     </div>
   </section>
@@ -469,7 +470,11 @@ table.fuse td b{color:var(--ink)}
         <svg class="arw" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg>
       </a>
     </div>
-    <div class="note"><b>طريقة الاستخدام:</b> افتح المرحلة، ثم اضغط «التالي» خطوة بخطوة. كل خطوة في الرسم تقابل فقرة في الكتاب، والمصطلحات المكتوبة بالخط العريض هي نفسها الواردة في المنهج. يمكنك الرجوع لأي خطوة بالضغط على النقاط أسفل الشرح.</div>
+    <div class="meta-line">
+      <span><b>3</b> مراحل برسوم متحركة</span><i class="d"></i>
+      <span><b>20</b> سؤالًا في البنك</span><i class="d"></i>
+      <span>على ترتيب الكتاب</span>
+    </div>
   </section>
 
   <section class="wrap section" aria-labelledby="authorTitle">
