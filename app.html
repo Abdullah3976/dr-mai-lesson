@@ -24,13 +24,13 @@
 <body>
 <div class="card">
   <h1>AZHAR AGRI</h1>
-  <p>النسخة 1.0.13 — اضغط الزر وخلّي الشاشة مفتوحة لحد ما التحميل يخلص.</p>
-  <button id="b">نزّل التطبيق (62 ميجا)</button>
+  <p>النسخة 1.0.18 — اضغط الزر وخلّي الشاشة مفتوحة لحد ما التحميل يخلص.</p>
+  <button id="b">نزّل التطبيق (60 ميجا)</button>
   <div id="st"></div>
   <div class="note">بعد ما ينزل، افتح الملف من «التنزيلات» واضغط تثبيت.</div>
 </div>
 <script>
-var PARTS=['AZHAR-AGRI.apk.0','AZHAR-AGRI.apk.1','AZHAR-AGRI.apk.2','AZHAR-AGRI.apk.3'];
+var PARTS=['AZHAR-AGRI-v18.apk.0','AZHAR-AGRI-v18.apk.1','AZHAR-AGRI-v18.apk.2','AZHAR-AGRI-v18.apk.3','AZHAR-AGRI-v18.apk.4','AZHAR-AGRI-v18.apk.5','AZHAR-AGRI-v18.apk.6','AZHAR-AGRI-v18.apk.7'];
 var b=document.getElementById('b'), st=document.getElementById('st');
 b.onclick=async function(){
   b.disabled=true;
@@ -43,7 +43,7 @@ b.onclick=async function(){
       var buf=await r.arrayBuffer();
       chunks.push(new Uint8Array(buf));
       done+=buf.byteLength;
-      st.textContent='نزّل '+Math.round(done/1048576)+' ميجا من 62';
+      st.textContent='نزّل '+Math.round(done/1048576)+' ميجا من 60';
     }
     var blob=new Blob(chunks,{type:'application/vnd.android.package-archive'});
     var a=document.createElement('a');
